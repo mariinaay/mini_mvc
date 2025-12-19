@@ -4,7 +4,7 @@
 
 <!-- Filtres -->
 <div class="filters">
-    <form method="GET" action="/products/detail">
+    <form method="GET" action="/products">
         <div class="filter-row">
             <div class="filter-group">
                 <label>Rechercher</label>
@@ -26,6 +26,7 @@
                         </option>
                     <?php endforeach; ?>
                 </select>
+        
             </div>
             
             <div class="filter-group filter-actions">
