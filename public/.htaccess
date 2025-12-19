@@ -1,6 +1,21 @@
+# Activer le moteur de réécriture
 RewriteEngine On
-# Rediriger toutes les requêtes vers index.php (sauf fichiers existants)
+
+# Rediriger toutes les requêtes vers index.php sauf les fichiers existants
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.php [QSA,L]
+RewriteRule ^(.*)$ index.php [QSA,L]
 
+# Désactiver l'affichage des erreurs PHP (production)
+# php_flag display_errors off
+
+# Activer l'affichage des erreurs PHP (développement)
+php_flag display_errors on
+php_value error_reporting E_ALL
+
+# Définir le fuseau horaire
+php_value date.timezone "Europe/Paris"
+
+# Augmenter les limites (optionnel)
+php_value upload_max_filesize 10M
+php_value post_max_size 10M

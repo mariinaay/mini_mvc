@@ -1,32 +1,26 @@
 <?php
-// Active le mode strict pour les types
+
 declare(strict_types=1);
-// Espace de noms du noyau (Core)
+
 namespace Mini\Core;
-// Déclare une classe abstraite de contrôleur de base
-class Controller
+
+
+abstract class Controller
 {
-    // Méthode utilitaire pour rendre une vue avec des paramètres
-    protected function render(string $view, array $params = []): void
+    /**
+     * Afficher une vue avec le layout
+     */
+    protected function render(string $viewName, array $params = []): void
     {
-        // Extrait les paramètres en variables locales, sans écraser les existantes
-        extract(array: $params);
-        // Construit le chemin du fichier de vue
-        $viewFile = dirname(__DIR__) . '/Views/' . $view . '.php';
-        // Construit le chemin du layout principal
-        $layoutFile = dirname(__DIR__) . '/Views/layout.php';
-
-        // Démarre la temporisation de sortie pour capturer le rendu de la vue
-        ob_start();
-        // Inclut la vue spécifique
-        require $viewFile;
+        // Extraire les données pour les utiliser comme variables
+        extract($params);
         
-        // Récupère le contenu rendu et nettoie le tampon
+        // Capturer le contenu de la vue
+        ob_start();
+        require_once __DIR__ . '/../Views/' . $viewName . '.php';
         $content = ob_get_clean();
-
-        // Inclut le layout qui utilise la variable $content
-        require $layoutFile;
+        
+        // Inclure le layout avec le contenu
+        require_once __DIR__ . '/../Views/layout.php';
     }
 }
-
-

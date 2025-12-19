@@ -1,14 +1,13 @@
 {
-  "name": "school/mini-mvc",
-  "description": "Mini projet MVC pédagogique (léger)",
-  "type": "project",
-  "require": {},
-  "autoload": {
-    "psr-4": {
-      "Mini\\": "app/"
+    "name": "votre-nom/ecommerce",
+    "description": "Projet E-Commerce en PHP Vanilla",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mini\\": "app/"
+        }
     }
-  },
-  "minimum-stability": "stable",
-  "license": "MIT"
 }
-
